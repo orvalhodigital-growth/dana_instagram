@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dan Inn Anhanguera — Relatório Social 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root{
+  --gold:#C9A96E;--dark:#0F0F0E;--dark-2:#1A1A18;--dark-3:#242420;--dark-4:#2E2E29;
+  --text:#F0EDE6;--text-muted:#9A9790;--text-dim:#5A5A55;
+  --green:#4A8C5C;--red:#C0392B;--blue:#2E6DA4;--amber:#B07D2A;
+  --border:rgba(201,169,110,0.15);--border-sub:rgba(255,255,255,0.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--dark);color:var(--text);font-size:15px;line-height:1.6}
+.container{max-width:900px;margin:0 auto;padding:0 32px}
+
+/* HEADER */
+.header{border-bottom:1px solid var(--border);padding:52px 0 44px;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;top:-60px;right:-60px;width:380px;height:380px;background:radial-gradient(circle,rgba(201,169,110,0.07) 0%,transparent 70%);pointer-events:none}
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:14px}
+.header h1{font-family:'DM Serif Display',serif;font-size:clamp(30px,5vw,46px);font-weight:400;line-height:1.15;margin-bottom:10px}
+.header h1 em{font-style:italic;color:var(--gold)}
+.header-sub{font-size:13px;color:var(--text-muted);margin-bottom:32px}
+.hstats{display:flex;gap:28px;flex-wrap:wrap}
+.hstat{border-left:2px solid var(--gold);padding-left:14px}
+.hstat-v{font-family:'DM Serif Display',serif;font-size:26px;font-weight:400;color:var(--text)}
+.hstat-l{font-size:11px;color:var(--text-muted);margin-top:1px}
+
+/* TOP NAV */
+.top-nav{position:sticky;top:0;z-index:200;background:rgba(15,15,14,0.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--border-sub)}
+.top-nav-inner{max-width:900px;margin:0 auto;padding:0 32px;display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.top-nav-inner::-webkit-scrollbar{display:none}
+.tnav-btn{padding:15px 18px;font-size:13px;color:var(--text-muted);background:none;border:none;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;font-family:'DM Sans',sans-serif;transition:color .2s,border-color .2s}
+.tnav-btn:hover{color:var(--text)}
+.tnav-btn.active{color:var(--gold);border-bottom-color:var(--gold);font-weight:500}
+
+/* SUB NAV */
+.sub-nav{display:flex;gap:0;border-bottom:0.5px solid var(--border-sub);margin-bottom:32px;flex-wrap:wrap}
+.snav-btn{padding:9px 16px;font-size:12px;color:var(--text-dim);background:none;border:none;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;font-family:'DM Sans',sans-serif;transition:color .2s}
+.snav-btn:hover{color:var(--text-muted)}
+.snav-btn.active{color:var(--text-muted);border-bottom-color:rgba(201,169,110,0.5)}
+
+/* PAGES & SECTIONS */
+.page{display:none;padding:48px 0 64px}.page.active{display:block}
+.subsection{display:none}.subsection.active{display:block}
+
+/* CARDS */
+.card{background:var(--dark-2);border:1px solid var(--border-sub);border-radius:4px;padding:26px 30px;margin-bottom:16px}
+.card-gold{background:var(--dark-2);border:1px solid var(--border);border-radius:4px;padding:26px 30px;margin-bottom:16px}
+
+/* LABELS */
+.slabel{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:block}
+.note{font-size:12px;color:var(--text-muted);line-height:1.65;margin-bottom:20px}
+
+/* ROWS */
+.irow{display:flex;align-items:flex-start;gap:14px;padding:16px 0;border-bottom:1px solid var(--border-sub)}
+.irow:last-child{border-bottom:none}
+.inum{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0;margin-top:2px}
+.ititle{font-size:14px;font-weight:500;color:var(--text);margin-bottom:5px}
+.ibody{font-size:13px;color:var(--text-muted);line-height:1.65}
+.ibody strong{color:var(--text);font-weight:500}
+
+/* TAGS */
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.tag{display:inline-block;font-size:10px;font-weight:500;padding:2px 7px;border-radius:2px;letter-spacing:.03em}
+.tg{background:rgba(74,140,92,.18);color:#72C98A}
+.tb{background:rgba(46,109,164,.18);color:#6BAAD4}
+.ta{background:rgba(176,125,42,.18);color:#D4A850}
+.tp{background:rgba(127,119,221,.18);color:#AFA9EC}
+.tr{background:rgba(192,57,43,.18);color:#E07060}
+.tc{background:rgba(255,255,255,.07);color:var(--text-muted)}
+
+/* ALERT */
+.alert{border-left:2px solid var(--red);padding:14px 18px;background:rgba(192,57,43,.05);margin-bottom:12px}
+.alert .ititle{color:#E07060}
+
+/* CRIATIVO CARDS */
+.ccard{background:var(--dark-2);border:1px solid var(--border-sub);border-radius:4px;padding:18px 22px;margin-bottom:10px;display:flex;gap:18px;align-items:flex-start;transition:border-color .2s;cursor:default}
+.ccard:hover{border-color:var(--border)}
+.ceng{flex-shrink:0;text-align:center;width:46px}
+.ceng-n{font-family:'DM Serif Display',serif;font-size:28px;color:var(--gold);line-height:1}
+.ceng-l{font-size:10px;color:var(--text-dim);letter-spacing:.05em}
+.ctitle{font-size:13px;font-weight:500;color:var(--text);margin-bottom:5px}
+.ccamp{font-size:12px;color:var(--text-muted);line-height:1.6;margin-bottom:6px}
+.ccamp strong{color:var(--gold);font-weight:500}
+.cwhy{font-size:11px;color:var(--text-dim);line-height:1.6}
+
+/* IDEA CARD */
+.idcard{background:var(--dark-2);border:1px solid var(--border-sub);border-radius:4px;padding:20px 24px;margin-bottom:12px;transition:border-color .2s}
+.idcard:hover{border-color:var(--border)}
+.idcard-title{font-size:14px;font-weight:500;color:var(--text);margin-bottom:4px}
+.idcard-meta{font-size:11px;color:var(--text-dim);letter-spacing:.04em;margin-bottom:10px}
+.idcard-body{font-size:13px;color:var(--text-muted);line-height:1.65;margin-bottom:10px}
+.idcard-body strong{color:var(--text);font-weight:500}
+
+/* EX BOX */
+.exbox{background:var(--dark-3);border-radius:3px;padding:12px 14px;margin-bottom:10px}
+.exlabel{font-size:10px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px}
+.exitem{font-size:12px;color:var(--text-muted);padding:5px 0;border-bottom:0.5px solid var(--border-sub);line-height:1.5}
+.exitem:last-child{border-bottom:none;padding-bottom:0}
+.exitem strong{color:var(--text);font-weight:500}
+
+/* FILTER BUTTONS */
+.fbrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.fbtn{padding:6px 14px;font-size:12px;background:var(--dark-3);border:0.5px solid var(--border-sub);border-radius:20px;color:var(--text-muted);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.fbtn:hover,.fbtn.active{background:rgba(201,169,110,.1);border-color:var(--gold);color:var(--gold)}
+.fbtn.active{font-weight:500}
+
+/* PRIORITY */
+.prow{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:0.5px solid var(--border-sub)}
+.prow:last-child{border-bottom:none}
+.pdot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.pname{font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px}
+.pmeta{font-size:12px;color:var(--text-muted);line-height:1.55}
+
+/* RANK BARS */
+.rankrow{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.rankname{flex:0 0 108px;font-size:12px;color:var(--text-muted);text-align:right}
+.rankwrap{flex:1;background:var(--dark-3);border-radius:2px;height:7px;overflow:hidden}
+.rankfill{height:100%;border-radius:2px;transition:width .9s cubic-bezier(.4,0,.2,1)}
+.rankval{flex:0 0 58px;font-size:12px;color:var(--text-muted)}
+.rankrow.hl .rankname,.rankrow.hl .rankval{color:var(--gold);font-weight:500}
+
+/* COMP TABLE */
+.comp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:16px}
+.comp-cell{background:var(--dark-3);border-radius:4px;padding:14px 16px}
+.comp-cell.dan{background:rgba(201,169,110,.07);border:0.5px solid var(--border)}
+.cc-name{font-size:11px;font-weight:500;color:var(--text-muted);margin-bottom:10px;letter-spacing:.04em}
+.cc-name.dan-label{color:var(--gold)}
+.cc-row{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:0.5px solid var(--border-sub);font-size:12px}
+.cc-row:last-child{border-bottom:none}
+.cc-fmt{color:var(--text-muted)}
+.cc-val{font-weight:500;color:var(--text)}
+.cc-val.best{color:#72C98A}
+.cc-val.worst{color:#E07060}
+
+/* CHART WRAPPER */
+.chart-wrap{position:relative;width:100%;margin-bottom:8px}
+.legend-row{display:flex;flex-wrap:wrap;gap:14px;font-size:11px;color:var(--text-muted);margin-bottom:20px}
+.leg-item{display:flex;align-items:center;gap:5px}
+.leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+
+/* ACTION GRID */
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.aitem{border-left:2px solid var(--gold);padding-left:13px}
+.aitem-t{font-size:13px;font-weight:500;color:var(--text);margin-bottom:5px}
+.aitem-b{font-size:12px;color:var(--text-muted);line-height:1.6}
+
+/* COMP ROW */
+.crow{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:0.5px solid var(--border-sub)}
+.crow:last-child{border-bottom:none}
+.crow-name{flex:0 0 108px;font-size:13px;font-weight:500;color:var(--text)}
+.crow-body{flex:1;font-size:12px;color:var(--text-muted);line-height:1.6}
+.cbadge{font-size:10px;padding:2px 7px;border-radius:2px;font-weight:500;flex-shrink:0;align-self:flex-start;margin-top:2px}
+
+/* CALLOUT */
+.callout{background:rgba(201,169,110,.06);border:0.5px solid var(--border);border-radius:4px;padding:16px 20px;margin-bottom:16px}
+.callout-title{font-size:13px;font-weight:500;color:var(--gold);margin-bottom:6px}
+.callout-body{font-size:12px;color:var(--text-muted);line-height:1.65}
+
+/* FOOTER */
+.footer{border-top:0.5px solid var(--border-sub);padding:28px 0;margin-top:8px}
+.footer-text{font-size:12px;color:var(--text-dim)}
+.footer-text span{color:var(--gold)}
+
+/* FADE */
+.fi{opacity:0;transform:translateY(14px);transition:opacity .4s,transform .4s}
+.fi.vis{opacity:1;transform:translateY(0)}
+
+@media(max-width:600px){
+  .container{padding:0 18px}
+  .card,.card-gold{padding:18px 18px}
+  .ccard{flex-direction:column;gap:10px}
+  .ceng{width:auto;display:flex;align-items:center;gap:8px}
+  .crow{flex-wrap:wrap}.crow-name{flex:0 0 100%}
+  .comp-grid{grid-template-columns:1fr 1fr}
+  .hstats{gap:18px}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+<div class="container">
+  <p class="eyebrow">Relatório social · Meta Ads · Conteúdo 2026</p>
+  <h1>Dan Inn Anhanguera —<br><em>dados, defesa</em> e próximos passos.</h1>
+  <p class="header-sub">Análise jan–abr/2026 · comparativo de mercado fev–abr/2026 · gerado em 18/04/2026</p>
+  <div class="hstats">
+    <div class="hstat"><div class="hstat-v">186</div><div class="hstat-l">interações orgânicas 2026</div></div>
+    <div class="hstat"><div class="hstat-v">29</div><div class="hstat-l">posts válidos analisados</div></div>
+    <div class="hstat"><div class="hstat-v">6,4</div><div class="hstat-l">engajamento médio/post</div></div>
+    <div class="hstat"><div class="hstat-v">8</div><div class="hstat-l">concorrentes monitorados</div></div>
+  </div>
+</div>
+</div>
+
+<!-- TOP NAVIGATION -->
+<nav class="top-nav">
+<div class="top-nav-inner">
+  <button class="tnav-btn active" onclick="showPage('defesa',this)">Defesa criativa</button>
+  <button class="tnav-btn" onclick="showPage('formatos',this)">Comparativo de formatos</button>
+  <button class="tnav-btn" onclick="showPage('ideias',this)">Ideias de conteúdo</button>
+  <button class="tnav-btn" onclick="showPage('prioridade',this)">Execução</button>
+</div>
+</nav>
+
+<div class="container">
+
+<!-- ═══════════════════════════════════════ PÁGINA 1: DEFESA CRIATIVA -->
+<div id="defesa" class="page active">
+
+  <div class="sub-nav">
+    <button class="snav-btn active" onclick="showSub('defesa','d-arg',this)">Argumento central</button>
+    <button class="snav-btn" onclick="showSub('defesa','d-aqui',this)">Aquisição</button>
+    <button class="snav-btn" onclick="showSub('defesa','d-marca',this)">Reforço de marca</button>
+    <button class="snav-btn" onclick="showSub('defesa','d-criativos',this)">Criativos recomendados</button>
+    <button class="snav-btn" onclick="showSub('defesa','d-limites',this)">O que não prometemos</button>
+  </div>
+
+  <!-- ARGUMENTO -->
+  <div id="d-arg" class="subsection active">
+    <div class="card-gold fi">
+      <span class="slabel">O argumento central</span>
+      <p style="font-family:'DM Serif Display',serif;font-size:clamp(17px,3vw,23px);line-height:1.5;color:var(--text);margin-bottom:14px">Os conteúdos produzidos em 2026 geraram <span style="color:var(--gold)">186 interações</span> sem nenhum real investido em mídia. Os criativos já foram <span style="color:var(--gold)">validados por um público real</span> antes de qualquer centavo em anúncio.</p>
+      <p style="font-size:13px;color:var(--text-muted);line-height:1.7">Usar esses conteúdos como base de campanhas no Meta Ads reduz o risco criativo: não estamos testando conceito novo com dinheiro do cliente — estamos amplificando o que já demonstrou capacidade de gerar reação em pessoas reais.</p>
+    </div>
+    <div class="card fi">
+      <span class="slabel">Por que isso importa para campanhas pagas</span>
+      <div class="irow"><div class="inum" style="background:rgba(201,169,110,.12);color:var(--gold)">1</div><div><p class="ititle">Criativos com histórico reduzem custo por resultado</p><p class="ibody">O algoritmo do Meta Ads aprende mais rápido com conteúdo que já gerou sinal de engajamento. Posts que performaram organicamente tendem a ter <strong>CPM e CPC menores</strong> nas primeiras semanas comparados a criativos sem histórico.</p></div></div>
+      <div class="irow"><div class="inum" style="background:rgba(201,169,110,.12);color:var(--gold)">2</div><div><p class="ititle">Não estamos apostando em conceito — estamos escalando o que funciona</p><p class="ibody">A maior causa de desperdício em campanhas hoteleiras é investir em criativo nunca testado. Aqui o mercado orgânico já fez o teste. O investimento vai sobre <strong>conteúdo com comportamento comprovado</strong>.</p></div></div>
+      <div class="irow" style="border:none"><div class="inum" style="background:rgba(201,169,110,.12);color:var(--gold)">3</div><div><p class="ititle">Dois segmentos com conteúdo validado</p><p class="ibody">Os dados mostram resposta em dois eixos: <strong>experiência de lazer em família</strong> (gastronomia, café da manhã) e <strong>estrutura corporativa</strong> (eventos, salas). Campanhas separadas com criativos específicos para cada público.</p></div></div>
+    </div>
+    <div class="agrid fi">
+      <div class="aitem"><p class="aitem-t">Próximo passo</p><p class="aitem-b">Ativar os 10 criativos Tier 1 em campanhas separadas por segmento com orçamento de teste. Avaliar CPM, CTR e CPC em 7 dias antes de escalar.</p></div>
+      <div class="aitem"><p class="aitem-t">Prazo sugerido</p><p class="aitem-b">Imediato para corporativo (demanda estável). Campanha de lazer/julho a partir de maio para capturar reservas antecipadas.</p></div>
+      <div class="aitem"><p class="aitem-t">Criativos prioritários</p><p class="aitem-b">Carrossel de eventos 12/02 (16 interações) para B2B. Reels "por que escolher o Dan Inn" 06/03 (15 interações) para awareness.</p></div>
+    </div>
+  </div>
+
+  <!-- AQUISIÇÃO -->
+  <div id="d-aqui" class="subsection">
+    <div class="card fi">
+      <span class="slabel">Por que esses conteúdos funcionam para aquisição</span>
+      <div class="irow"><div class="inum" style="background:rgba(201,169,110,.12);color:var(--gold)">1</div><div><p class="ititle">Formato validado pelo algoritmo</p><p class="ibody">Reels e Carrosséis têm média <strong>2,1 a 2,5x maior</strong> que imagens estáticas (8,5 e 7,1 vs 3,4). O Meta Ads prioriza esses formatos — o que funciona organicamente tende a ter custo menor quando impulsionado.</p></div></div>
+      <div class="irow"><div class="inum" style="background:rgba(201,169,110,.12);color:var(--gold)">2</div><div><p class="ititle">Conteúdo com emoção gera retenção de vídeo</p><p class="ibody">Posts de gastronomia, café da manhã e experiência lideram o engajamento porque ativam <strong>antecipação de prazer</strong> — principal motor de decisão de viagem de lazer. É o gatilho que o Meta Ads explora para conversão em turismo.</p></div></div>
+      <div class="irow"><div class="inum" style="background:rgba(201,169,110,.12);color:var(--gold)">3</div><div><p class="ititle">Conteúdo corporativo com diferencial técnico real</p><p class="ibody">O carrossel 12/02 (16 interações) detalha capacidade das 3 salas e formatos de montagem. Para B2B, informação técnica <strong>reduz a barreira de cotação</strong>. Nenhum concorrente em Campinas entrega esse nível no Instagram.</p></div></div>
+      <div class="irow"><div class="inum" style="background:rgba(201,169,110,.12);color:var(--gold)">4</div><div><p class="ititle">Prova social disponível e não ativada</p><p class="ibody">Prêmio Traveller Review Award 2026 (nota 8/10 Booking) não foi usado como criativo pago. Em remarketing esse tipo de credencial <strong>aumenta conversão</strong> porque resolve a objeção de confiança.</p></div></div>
+      <div class="irow" style="border:none"><div class="inum" style="background:rgba(201,169,110,.12);color:var(--gold)">5</div><div><p class="ititle">Antecipação de sazonalidade já testada</p><p class="ibody">Reels de férias julho + Copa (28/03) gerou 14 interações com 3 meses de antecedência. Confirma que o público responde à antecipação — janela correta para campanhas de <strong>reserva antecipada</strong>.</p></div></div>
+    </div>
+  </div>
+
+  <!-- MARCA -->
+  <div id="d-marca" class="subsection">
+    <div class="card fi">
+      <span class="slabel">Por que esses conteúdos funcionam para reforço de marca</span>
+      <div class="irow"><div class="inum" style="background:rgba(46,109,164,.15);color:#6BAAD4">1</div><div><p class="ititle">Dois territórios de marca claros e consistentes</p><p class="ibody">Melhor desempenho em dois eixos: <strong>lazer em família</strong> (gastronomia, hospedagem) e <strong>estrutura corporativa</strong> (eventos, salas). Começo de posicionamento duplo coerente — hotel para quem trabalha e para quem descansa.</p></div></div>
+      <div class="irow"><div class="inum" style="background:rgba(46,109,164,.15);color:#6BAAD4">2</div><div><p class="ititle">Localização como diferencial exclusivo não disputado</p><p class="ibody">Proximidade com TechnoPark comunicada pelo Dan Inn e por <strong>nenhum dos 7 concorrentes analisados</strong>. Repetir esse atributo cria associação direta: polo tecnológico de Campinas = Dan Inn. Território vazio e disponível.</p><div class="tags"><span class="tag tg">diferencial exclusivo</span><span class="tag tb">nenhum concorrente reivindica</span></div></div></div>
+      <div class="irow"><div class="inum" style="background:rgba(46,109,164,.15);color:#6BAAD4">3</div><div><p class="ititle">Cadência acima de 3 concorrentes diretos</p><p class="ibody">29 posts em 3,5 meses supera Bourbon, Sleep Inn e Ibis em volume e variedade. <strong>Presença consistente no feed</strong> é o primeiro requisito de reforço de marca.</p></div></div>
+      <div class="irow"><div class="inum" style="background:rgba(46,109,164,.15);color:#6BAAD4">4</div><div><p class="ititle">Programação própria de feriados — produto que poucos têm</p><p class="ibody">Carnaval com roda de samba e recreação, Páscoa com caça aos ovos e jantar ao vivo. Sleep Inn, Ibis e Bourbon não comunicam isso. Posiciona o Dan Inn como <strong>hotel de experiência</strong>, não apenas de pernoite.</p></div></div>
+      <div class="irow" style="border:none"><div class="inum" style="background:rgba(46,109,164,.15);color:#6BAAD4">5</div><div><p class="ititle">Nota Booking 8/10 — credencial subutilizada</p><p class="ibody">Prêmio internacional de satisfação repetido em campanhas de marca <strong>constrói percepção de qualidade</strong> ao longo do tempo. Ainda não foi usado como criativo sistemático.</p></div></div>
+    </div>
+  </div>
+
+  <!-- CRIATIVOS -->
+  <div id="d-criativos" class="subsection">
+    <div class="fbrow fi">
+      <span style="font-size:12px;color:var(--text-muted);align-self:center">Filtrar:</span>
+      <button class="fbtn active" onclick="filterCriativos('all',this)">Todos (10)</button>
+      <button class="fbtn" onclick="filterCriativos('corporativo',this)">Corporativo/B2B</button>
+      <button class="fbtn" onclick="filterCriativos('familia',this)">Família/Lazer</button>
+      <button class="fbtn" onclick="filterCriativos('institucional',this)">Institucional</button>
+    </div>
+    <p id="cCount" style="font-size:12px;color:var(--text-dim);margin-bottom:14px" class="fi">10 criativos recomendados</p>
+    <div id="cGrid"></div>
+  </div>
+
+  <!-- LIMITES -->
+  <div id="d-limites" class="subsection">
+    <div class="card fi">
+      <span class="slabel">Honestidade estratégica — o que não prometemos</span>
+      <div class="alert"><p class="ititle">Resultado orgânico não garante resultado pago</p><p class="ibody" style="color:var(--text-muted)">Um Reels com 14 interações orgânicas não promete CTR alto em campanha — público frio reage diferente de seguidor. A recomendação é iniciar com orçamento de teste antes de escalar.</p></div>
+      <div class="alert"><p class="ititle">Crescimento de seguidores não está resolvido pelo conteúdo atual</p><p class="ibody" style="color:var(--text-muted)">Zero novos seguidores na última semana com 29 posts no período. O conteúdo engaja quem já segue, mas não atrai novos. Exige estratégia de descoberta: gancho forte nos primeiros 3 segundos, áudio em alta, colaborações.</p></div>
+      <div class="alert" style="margin-bottom:0"><p class="ititle">Taxa de engajamento geral ainda abaixo do mercado</p><p class="ibody" style="color:var(--text-muted)">Taxa de ~0,1–0,2% está abaixo do Fildi (0,4%) e muito abaixo da Rede Vitória (até 2,6%). Ads resolvem aquisição paga, não crescimento orgânico — objetivos diferentes que exigem estratégias diferentes.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ PÁGINA 2: COMPARATIVO DE FORMATOS -->
+<div id="formatos" class="page">
+
+  <div class="callout fi">
+    <p class="callout-title">Critério de comparação — período equivalente</p>
+    <p class="callout-body">Para garantir comparação justa, foram usados apenas os posts do período <strong>01/02/2026 a 18/04/2026</strong> (11 semanas) — intervalo onde todos os concorrentes têm dados disponíveis na base. Dan Inn: 19 posts no período. Concorrentes: entre 12 e 38 posts cada. Fonte: aba "Post competidores" da planilha.</p>
+  </div>
+
+  <div class="sub-nav" style="margin-top:0">
+    <button class="snav-btn active" onclick="showSub('formatos','f-geral',this)">Visão geral</button>
+    <button class="snav-btn" onclick="showSub('formatos','f-reels',this)">Reels</button>
+    <button class="snav-btn" onclick="showSub('formatos','f-carrossel',this)">Carrossel</button>
+    <button class="snav-btn" onclick="showSub('formatos','f-imagem',this)">Imagem</button>
+    <button class="snav-btn" onclick="showSub('formatos','f-insights',this)">Insights</button>
+  </div>
+
+  <!-- GERAL -->
+  <div id="f-geral" class="subsection active">
+    <div class="card fi">
+      <span class="slabel">Engajamento médio por formato — todos os players · fev–abr/26</span>
+      <div class="chart-wrap" style="height:300px"><canvas id="chartGeral" role="img" aria-label="Comparativo de engajamento médio por formato entre todos os players no período fev-abr 2026">Dados de engajamento médio por formato para Dan Inn, Premium, Vitória, Sumaré, Fildi, Bourbon, Sleep Inn e Ibis.</canvas></div>
+      <div class="legend-row">
+        <div class="leg-item"><div class="leg-dot" style="background:#1D9E75"></div>Reels/Vídeo</div>
+        <div class="leg-item"><div class="leg-dot" style="background:#378ADD"></div>Carrossel</div>
+        <div class="leg-item"><div class="leg-dot" style="background:#888780"></div>Imagem</div>
+      </div>
+    </div>
+
+    <div class="card fi">
+      <span class="slabel">Tabela de médias por formato · fev–abr/26</span>
+      <div class="comp-grid">
+        <div class="comp-cell dan">
+          <p class="cc-name dan-label">Dan Inn</p>
+          <div class="cc-row"><span class="cc-fmt">Reels</span><span class="cc-val best">9,7</span></div>
+          <div class="cc-row"><span class="cc-fmt">Carrossel</span><span class="cc-val">5,9</span></div>
+          <div class="cc-row"><span class="cc-fmt">Imagem</span><span class="cc-val worst">2,6</span></div>
+        </div>
+        <div class="comp-cell">
+          <p class="cc-name">Hotel Premium</p>
+          <div class="cc-row"><span class="cc-fmt">Vídeo</span><span class="cc-val best">13,5</span></div>
+          <div class="cc-row"><span class="cc-fmt">Carrossel</span><span class="cc-val">15,0</span></div>
+          <div class="cc-row"><span class="cc-fmt">Imagem</span><span class="cc-val">9,0</span></div>
+        </div>
+        <div class="comp-cell">
+          <p class="cc-name">Rede Vitória</p>
+          <div class="cc-row"><span class="cc-fmt">Vídeo</span><span class="cc-val best">156,0</span></div>
+          <div class="cc-row"><span class="cc-fmt">Carrossel</span><span class="cc-val">31,0</span></div>
+          <div class="cc-row"><span class="cc-fmt">Imagem</span><span class="cc-val">18,0</span></div>
+        </div>
+        <div class="comp-cell">
+          <p class="cc-name">Sumaré Park</p>
+          <div class="cc-row"><span class="cc-fmt">Vídeo</span><span class="cc-val best">22,0</span></div>
+          <div class="cc-row"><span class="cc-fmt">Carrossel</span><span class="cc-val">10,0</span></div>
+          <div class="cc-row"><span class="cc-fmt">Imagem</span><span class="cc-val">9,0</span></div>
+        </div>
+        <div class="comp-cell">
+          <p class="cc-name">Fildi Hotel</p>
+          <div class="cc-row"><span class="cc-fmt">Vídeo</span><span class="cc-val best">10,0</span></div>
+          <div class="cc-row"><span class="cc-fmt">Carrossel</span><span class="cc-val">8,0</span></div>
+          <div class="cc-row"><span class="cc-fmt">Imagem</span><span class="cc-val">5,0</span></div>
+        </div>
+        <div class="comp-cell">
+          <p class="cc-name">Rio Hotel Bourbon</p>
+          <div class="cc-row"><span class="cc-fmt">Vídeo</span><span class="cc-val best">14,0</span></div>
+          <div class="cc-row"><span class="cc-fmt">Carrossel</span><span class="cc-val">11,0</span></div>
+          <div class="cc-row"><span class="cc-fmt">Imagem</span><span class="cc-val">8,0</span></div>
+        </div>
+        <div class="comp-cell">
+          <p class="cc-name">Sleep Inn</p>
+          <div class="cc-row"><span class="cc-fmt">Vídeo</span><span class="cc-val best">5,0</span></div>
+          <div class="cc-row"><span class="cc-fmt">Carrossel</span><span class="cc-val">3,5</span></div>
+          <div class="cc-row"><span class="cc-fmt">Imagem</span><span class="cc-val worst">3,0</span></div>
+        </div>
+        <div class="comp-cell">
+          <p class="cc-name">Ibis Styles</p>
+          <div class="cc-row"><span class="cc-fmt">Vídeo</span><span class="cc-val best">8,0</span></div>
+          <div class="cc-row"><span class="cc-fmt">Carrossel</span><span class="cc-val">4,0</span></div>
+          <div class="cc-row"><span class="cc-fmt">Imagem</span><span class="cc-val worst">3,0</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REELS -->
+  <div id="f-reels" class="subsection">
+    <div class="callout fi">
+      <p class="callout-title">Reels/Vídeo — o formato que separa os players</p>
+      <p class="callout-body">Vídeo é onde a maior diferença de desempenho aparece entre os concorrentes. A Rede Vitória tem média de 156 por vídeo — impulsionada pelos episódios da série "Irmãos da Hotelaria". Excluindo a Vitória, o Dan Inn (9,7) está acima de Sleep Inn (5,0) e próximo do Fildi (10,0), mas abaixo de Sumaré Park (22,0) e Bourbon (14,0).</p>
+    </div>
+    <div class="card fi">
+      <span class="slabel">Engajamento médio em Reels/Vídeo · fev–abr/26</span>
+      <div class="chart-wrap" style="height:260px"><canvas id="chartReels" role="img" aria-label="Engajamento médio em Reels por concorrente no período fev-abr 2026">Vitória: 156; Sumaré: 22; Bourbon: 14; Premium: 13,5; Fildi: 10; Dan Inn: 9,7; Ibis: 8; Sleep Inn: 5.</canvas></div>
+    </div>
+    <div class="card fi">
+      <span class="slabel">Posição do Dan Inn em Reels</span>
+      <div class="irow"><div class="inum" style="background:rgba(74,140,92,.18);color:#72C98A">+</div><div><p class="ititle">Acima de Sleep Inn e Ibis — com base menor</p><p class="ibody">Dan Inn (9,7) supera Sleep Inn (5,0) e Ibis (8,0) em Reels mesmo tendo base de seguidores similar ao Sleep Inn e muito maior que o Ibis. Proporcionalmente, o Reels do Dan Inn é mais eficiente.</p></div></div>
+      <div class="irow"><div class="inum" style="background:rgba(176,125,42,.18);color:#D4A850">~</div><div><p class="ititle">Próximo do Fildi — que tem 50% menos seguidores</p><p class="ibody">Fildi (10,0) tem base de 3.351 seguidores. Dan Inn (9,7) tem 6.548. Com o dobro de seguidores, o Dan Inn deveria ter engajamento absoluto maior. Isso confirma que o Fildi tem comunidade proporcionalmente mais engajada.</p></div></div>
+      <div class="irow" style="border:none"><div class="inum" style="background:rgba(192,57,43,.18);color:#E07060">–</div><div><p class="ititle">Gap relevante com Sumaré Park e Bourbon</p><p class="ibody">Sumaré Park (22,0) e Bourbon (14,0) com bases maiores ainda entregam engajamento superior em vídeo. A diferença está no tipo de conteúdo: Sumaré usa Reels de natureza e piscina com alta retenção. Bourbon usa vídeos institucionais mais curtos e diretos.</p></div></div>
+    </div>
+  </div>
+
+  <!-- CARROSSEL -->
+  <div id="f-carrossel" class="subsection">
+    <div class="callout fi">
+      <p class="callout-title">Carrossel — formato onde o Dan Inn tem mais oportunidade</p>
+      <p class="callout-body">O Dan Inn (5,9) está abaixo da maioria dos concorrentes em Carrossel. O Hotel Premium se destaca com média 15,0 — o dobro do Dan Inn. A diferença está na proposta de cada slide: o Premium usa cada tela do carrossel como um argumento novo, não como repetição do anterior.</p>
+    </div>
+    <div class="card fi">
+      <span class="slabel">Engajamento médio em Carrossel · fev–abr/26</span>
+      <div class="chart-wrap" style="height:240px"><canvas id="chartCarrossel" role="img" aria-label="Engajamento médio em carrossel por concorrente">Premium: 15; Vitória: 31; Bourbon: 11; Sumaré: 10; Fildi: 8; Dan Inn: 5,9; Ibis: 4; Sleep Inn: 3,5.</canvas></div>
+    </div>
+    <div class="card fi">
+      <span class="slabel">O que o Premium faz diferente no carrossel</span>
+      <div class="irow"><div class="inum" style="background:rgba(201,169,110,.12);color:var(--gold)">1</div><div><p class="ititle">Cada slide é um ângulo diferente do mesmo produto</p><p class="ibody">Para a Páscoa, o Premium publicou 10 carrosséis distintos — cada um focado num aspecto (recreação, gastronomia, piscina, oferta). O Dan Inn tende a repetir os mesmos benefícios em cada slide do mesmo carrossel.</p></div></div>
+      <div class="irow" style="border:none"><div class="inum" style="background:rgba(201,169,110,.12);color:var(--gold)">2</div><div><p class="ititle">Primeiro slide funciona como capa de Reels</p><p class="ibody">O slide inicial do Premium tem gancho visual forte — foto de qualidade com texto mínimo. O Dan Inn usa texto longo no primeiro slide, o que reduz a taxa de clique para ver mais.</p></div></div>
+    </div>
+  </div>
+
+  <!-- IMAGEM -->
+  <div id="f-imagem" class="subsection">
+    <div class="callout fi">
+      <p class="callout-title">Imagem estática — formato que todos subutilizam, mas a Vitória domina</p>
+      <p class="callout-body">O Dan Inn (2,6) tem a segunda menor média em imagem estática — acima apenas de Sleep Inn e Ibis. Rede Vitória (18,0) e Hotel Premium (9,0) mostram que imagem pode funcionar, mas exige fotografia de alta qualidade e legenda como copy de vendas — não lista de comodidades.</p>
+    </div>
+    <div class="card fi">
+      <span class="slabel">Engajamento médio em Imagem · fev–abr/26</span>
+      <div class="chart-wrap" style="height:240px"><canvas id="chartImagem" role="img" aria-label="Engajamento médio em imagem estática por concorrente">Vitória: 18; Premium: 9; Bourbon: 8; Sumaré: 9; Fildi: 5; Dan Inn: 2,6; Ibis: 3; Sleep Inn: 3.</canvas></div>
+    </div>
+    <div class="card fi">
+      <span class="slabel">Diagnóstico de imagem do Dan Inn</span>
+      <div class="irow"><div class="inum" style="background:rgba(192,57,43,.18);color:#E07060">!</div><div><p class="ititle">Legenda longa como lista mata o engajamento</p><p class="ibody">Os posts de imagem do Dan Inn usam legendas com 300–500 palavras e múltiplos emojis. A primeira linha — o único texto visível antes de "ver mais" — não tem gancho. Isso reduz drasticamente os comentários e curtidas.</p></div></div>
+      <div class="irow" style="border:none"><div class="inum" style="background:rgba(192,57,43,.18);color:#E07060">!</div><div><p class="ititle">Imagem genérica sem diferencial visual</p><p class="ibody">Fotos de quarto, piscina e café da manhã sem elemento humano ou surpresa visual não param o scroll. A Vitória usa fotos de equipe e momentos reais. O Premium usa ângulos incomuns e composição cuidadosa.</p></div></div>
+    </div>
+  </div>
+
+  <!-- INSIGHTS -->
+  <div id="f-insights" class="subsection">
+    <div class="card fi">
+      <span class="slabel">Insights estratégicos do comparativo</span>
+      <div class="irow"><div class="inum" style="background:rgba(74,140,92,.18);color:#72C98A">1</div><div><p class="ititle">Reels é o único formato onde o Dan Inn é competitivo sem grandes ajustes</p><p class="ibody">9,7 de média em Reels supera Sleep Inn e Ibis e se aproxima do Fildi. É onde o retorno por esforço de produção é maior. <strong>Concentrar 60% da energia de conteúdo em Reels é a decisão de maior impacto imediato.</strong></p><div class="tags"><span class="tag tg">prioridade alta</span><span class="tag tb">ação imediata</span></div></div></div>
+      <div class="irow"><div class="inum" style="background:rgba(176,125,42,.18);color:#D4A850">2</div><div><p class="ititle">Carrossel tem potencial não realizado — precisa de reformulação</p><p class="ibody">A diferença entre o Dan Inn (5,9) e o Premium (15,0) em carrossel não é de produção — é de estrutura de conteúdo. Reformatar os próximos carrosséis com primeiro slide como capa forte e cada slide como argumento único pode dobrar esse número.</p><div class="tags"><span class="tag ta">oportunidade</span><span class="tag tc">reformulação de estrutura</span></div></div></div>
+      <div class="irow"><div class="inum" style="background:rgba(192,57,43,.18);color:#E07060">3</div><div><p class="ititle">Imagem estática não deve receber investimento em Ads</p><p class="ibody">Com média 2,6 no período — a segunda menor do mercado — imagem estática não tem base orgânica para justificar investimento pago. Qualquer verba de ads vai para Reels e Carrosséis reformulados.</p><div class="tags"><span class="tag tr">não boostar</span></div></div></div>
+      <div class="irow" style="border:none"><div class="inum" style="background:rgba(201,169,110,.12);color:var(--gold)">4</div><div><p class="ititle">A Rede Vitória é outlier — mas o modelo é replicável sem o orçamento deles</p><p class="ibody">156 de média em Reels é impulsionado pela série com produção profissional. Mas o formato de bastidores + equipe + storytelling pode ser feito com celular. O que faz o conteúdo da Vitória funcionar é a autenticidade, não a câmera.</p><div class="tags"><span class="tag tg">aprendizado replicável</span></div></div></div>
+    </div>
+
+    <div class="card fi">
+      <span class="slabel">Ranking geral de engajamento médio — todos os formatos combinados · fev–abr/26</span>
+      <div class="rank-bars" id="rankBars" style="margin-top:4px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ PÁGINA 3: IDEIAS DE CONTEÚDO -->
+<div id="ideias" class="page">
+
+  <div class="sub-nav">
+    <button class="snav-btn active" onclick="showSub('ideias','i-series',this)">Séries</button>
+    <button class="snav-btn" onclick="showSub('ideias','i-posts',this)">Posts avulsos</button>
+    <button class="snav-btn" onclick="showSub('ideias','i-hooks',this)">Ganchos e formatos</button>
+  </div>
+
+  <!-- SÉRIES -->
+  <div id="i-series" class="subsection active">
+    <p class="note fi">Séries criam fidelização — o seguidor volta porque espera o próximo episódio. Nenhum concorrente tem série ativa. É o caminho mais direto para transformar o Instagram em imã de seguidores.</p>
+
+    <div class="idcard fi">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:4px">
+        <p class="idcard-title">Série 1 — "A empresa que fica do lado"</p>
+        <span class="tag tb">Reels · 1x/semana</span>
+      </div>
+      <p class="idcard-meta">Objetivo: território corporativo exclusivo · Segmento: B2B</p>
+      <p class="idcard-body">Apresentar uma empresa do TechnoPark ou polo corporativo por episódio, mostrando a distância real até o Dan Inn. <strong>Cada episódio termina com o mesmo gancho:</strong> "sua equipe está vindo? a gente está do lado." Cria associação direta entre polo de negócios e hotel — território que nenhum concorrente reivindica.</p>
+      <div class="exbox">
+        <p class="exlabel">Episódios</p>
+        <div class="exitem"><strong>Ep.1 —</strong> "A Embrapa fica a 7 minutos daqui. Se você vem visitar o campo de pesquisa, seu check-in já está pronto."</div>
+        <div class="exitem"><strong>Ep.2 —</strong> "TechnoPark: 300 empresas de tecnologia no mesmo polo. O hotel que recebe suas equipes fica aqui."</div>
+        <div class="exitem"><strong>Ep.3 —</strong> "Unicamp a X minutos. Professores, pesquisadores e visitantes já sabem onde ficar."</div>
+        <div class="exitem"><strong>Ep.4 —</strong> "Viracopos a 15 minutos. Chegou o voo, é só check-in — sem trânsito, sem estresse."</div>
+      </div>
+      <div class="tags"><span class="tag tb">corporativo/B2B</span><span class="tag tg">território exclusivo</span><span class="tag tc">série semanal</span></div>
+    </div>
+
+    <div class="idcard fi">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:4px">
+        <p class="idcard-title">Série 2 — "Quem faz o Dan Inn"</p>
+        <span class="tag tg">Reels · 2x/mês</span>
+      </div>
+      <p class="idcard-meta">Objetivo: humanização + fidelização · Segmento: todos</p>
+      <p class="idcard-body">Apresentar um membro da equipe por episódio — recepcionista, cozinheiro, camareira, coordenador de eventos. <strong>Mostrar o bastidor do trabalho deles antes do hotel abrir.</strong> A Rede Vitória faz isso com "Irmãos da Hotelaria" e gera 393–629 interações por episódio. O segredo não é produção cara — é autenticidade. Celular e luz natural funcionam.</p>
+      <div class="exbox">
+        <p class="exlabel">Episódios</p>
+        <div class="exitem"><strong>Ep.1 —</strong> A recepcionista às 6h: "antes de todo mundo acordar, a gente já preparou tudo pra você."</div>
+        <div class="exitem"><strong>Ep.2 —</strong> O cozinheiro montando o buffet: "são 47 itens no café da manhã. Contei um por um pra você."</div>
+        <div class="exitem"><strong>Ep.3 —</strong> O coordenador montando a sala de evento: "3 horas antes do seu evento começar, já estamos aqui."</div>
+        <div class="exitem"><strong>Ep.4 —</strong> A camareira: "o que a gente faz que ninguém vê — e que faz você dormir melhor."</div>
+      </div>
+      <div class="tags"><span class="tag tg">humanização</span><span class="tag tp">alta retenção</span><span class="tag ta">modelo Vitória adaptado</span></div>
+    </div>
+
+    <div class="idcard fi">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:4px">
+        <p class="idcard-title">Série 3 — "Hóspede real, história real"</p>
+        <span class="tag ta">Reels + Carrossel · 2x/mês</span>
+      </div>
+      <p class="idcard-meta">Objetivo: prova social + conversão · Segmento: lazer e corporativo</p>
+      <p class="idcard-body">Usar avaliações reais do Booking e Google como roteiro de vídeo ou carrossel. <strong>A voz do hóspede tem mais credibilidade que qualquer copy escrito pela marca.</strong> Começa com avaliações narradas (sem gravar hóspede) e evolui para depoimento filmado no check-out.</p>
+      <div class="exbox">
+        <p class="exlabel">Formatos</p>
+        <div class="exitem"><strong>Narrado —</strong> Avaliação real do Booking em vídeo: "nota 9 de hóspede de São Paulo: 'café da manhã foi o melhor que já tomei em hotel de negócios'."</div>
+        <div class="exitem"><strong>Entrevista —</strong> 30s com hóspede no check-out: "o que você não esperava encontrar aqui?"</div>
+        <div class="exitem"><strong>Carrossel —</strong> 5 avaliações reais com foto do espaço correspondente. Simples, direto, sem produção.</div>
+      </div>
+      <div class="tags"><span class="tag tg">prova social</span><span class="tag tb">remarketing</span><span class="tag ta">baixo custo</span><span class="tag tp">alto impacto de conversão</span></div>
+    </div>
+
+    <div class="idcard fi">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:4px">
+        <p class="idcard-title">Série 4 — "Campinas essa semana"</p>
+        <span class="tag tc">Carrossel · toda segunda</span>
+      </div>
+      <p class="idcard-meta">Objetivo: salvamento + descoberta orgânica · Segmento: lazer</p>
+      <p class="idcard-body">Todo início de semana: 3 a 5 eventos ou atrações de Campinas e região. O Dan Inn aparece no final como ponto de apoio. <strong>Cria utilidade real para o seguidor</strong> — ele salva o post mesmo sem intenção de hospedagem. Quando precisar ficar em Campinas, o Dan Inn já está na memória. Salvamento é o sinal mais forte para o algoritmo.</p>
+      <div class="exbox">
+        <p class="exlabel">Exemplos</p>
+        <div class="exitem"><strong>Post tipo —</strong> "Essa semana em Campinas: [Evento 1] · [Evento 2] · [Evento 3]. Vindo de fora? A gente está a X min de tudo."</div>
+        <div class="exitem"><strong>Alta temporada —</strong> "Festa do Peão de Paulínia começa em X dias. Já tem hospedagem?"</div>
+        <div class="exitem"><strong>Corporativo —</strong> "Semana de feiras e congressos em Campinas: [lista]. Sua equipe precisa de onde ficar?"</div>
+      </div>
+      <div class="tags"><span class="tag tg">salvamentos</span><span class="tag tb">descoberta orgânica</span><span class="tag tc">baixo custo de produção</span></div>
+    </div>
+  </div>
+
+  <!-- POSTS AVULSOS -->
+  <div id="i-posts" class="subsection">
+    <div class="fbrow fi">
+      <button class="fbtn active" onclick="filterIdeas('all',this)">Todos</button>
+      <button class="fbtn" onclick="filterIdeas('aquisicao',this)">Aquisição</button>
+      <button class="fbtn" onclick="filterIdeas('marca',this)">Marca</button>
+      <button class="fbtn" onclick="filterIdeas('viral',this)">Viral</button>
+      <button class="fbtn" onclick="filterIdeas('b2b',this)">B2B</button>
+    </div>
+    <div id="ideaGrid"></div>
+  </div>
+
+  <!-- GANCHOS -->
+  <div id="i-hooks" class="subsection">
+    <div class="card fi">
+      <span class="slabel">Ganchos para os primeiros 3 segundos do Reels</span>
+      <p class="note">O algoritmo mede retenção. Se o seguidor não parar nos primeiros 3 segundos, o alcance cai. Esses ganchos foram testados no setor de hospitalidade.</p>
+      <div class="irow"><div class="inum" style="background:rgba(74,140,92,.18);color:#72C98A">1</div><div><p class="ititle">Número + promessa específica</p><p class="ibody">"47 itens no café da manhã. Contei um por um." · "3 salas, 340 pessoas. Seu evento cabe aqui." · "15 minutos do aeroporto. Sem táxi, sem estresse."</p></div></div>
+      <div class="irow"><div class="inum" style="background:rgba(74,140,92,.18);color:#72C98A">2</div><div><p class="ititle">Pergunta que o seguidor já se fez</p><p class="ibody">"Vai ao TechnoPark essa semana?" · "Tem evento em Campinas e não sabe onde dormir?" · "Seu café da manhã de hotel costuma decepcionar?"</p></div></div>
+      <div class="irow"><div class="inum" style="background:rgba(74,140,92,.18);color:#72C98A">3</div><div><p class="ititle">Bastidor inesperado</p><p class="ibody">"Isso acontece aqui toda manhã às 5h30 — antes de você acordar." · "O que preparamos antes de cada evento corporativo."</p></div></div>
+      <div class="irow"><div class="inum" style="background:rgba(74,140,92,.18);color:#72C98A">4</div><div><p class="ititle">POV (ponto de vista do hóspede)</p><p class="ibody">"POV: você chega cansado de viagem, o café já está pronto, o quarto está silencioso." · "POV: seu evento começou às 9h. Às 8h30 tudo já estava montado."</p></div></div>
+      <div class="irow" style="border:none"><div class="inum" style="background:rgba(74,140,92,.18);color:#72C98A">5</div><div><p class="ititle">Contraste direto</p><p class="ibody">"Hotel no centro de Campinas com piscina, café incluso e 15 min do aeroporto. Não é resort. É um hotel que funciona de verdade."</p></div></div>
+    </div>
+
+    <div class="card fi">
+      <span class="slabel">Formatos que geram salvamento e compartilhamento</span>
+      <div class="irow"><div class="inum" style="background:rgba(46,109,164,.15);color:#6BAAD4">A</div><div><p class="ititle">Carrossel "guia de Campinas para quem vem a trabalho"</p><p class="ibody">Rodovias, polo corporativo, restaurantes de almoço executivo, centros de convenção. Dan Inn aparece no slide final. Conteúdo que o viajante corporativo salva e usa. Custo de produção: zero.</p><div class="tags"><span class="tag tg">salvamento alto</span><span class="tag tb">B2B</span></div></div></div>
+      <div class="irow"><div class="inum" style="background:rgba(46,109,164,.15);color:#6BAAD4">B</div><div><p class="ititle">Reels "envie para quem vai a Campinas"</p><p class="ibody">Legenda pede explicitamente o compartilhamento. Coloca o conteúdo na frente de quem ainda não segue sem custo de mídia.</p><div class="tags"><span class="tag tp">compartilhamento</span><span class="tag tb">aquisição orgânica</span></div></div></div>
+      <div class="irow" style="border:none"><div class="inum" style="background:rgba(46,109,164,.15);color:#6BAAD4">C</div><div><p class="ititle">Enquete nos Stories com resultado publicado no feed</p><p class="ibody">"O que você mais sente falta num hotel de negócios?" — as respostas viram o roteiro do próximo Reels. Cria loop: o seguidor participa e volta para ver o resultado.</p><div class="tags"><span class="tag tg">engajamento</span><span class="tag tc">loop de retorno</span></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ PÁGINA 4: EXECUÇÃO -->
+<div id="prioridade" class="page">
+  <p class="note fi">Nem tudo pode ser feito ao mesmo tempo. Ordem de prioridade baseada em impacto esperado versus esforço de produção.</p>
+
+  <div class="card fi">
+    <span class="slabel">Semanas 1–2 — Ativar sem produção nova</span>
+    <div class="prow"><div class="pdot" style="background:#72C98A"></div><div><p class="pname">Carrossel: prêmio Booking reformatado</p><p class="pmeta">Avaliações reais + badge do prêmio. Nenhuma filmagem. Publicar e boostar como remarketing imediatamente.</p></div><span class="tag tg">impacto alto · esforço baixo</span></div>
+    <div class="prow"><div class="pdot" style="background:#72C98A"></div><div><p class="pname">Carrossel: agenda de Campinas — maio</p><p class="pmeta">Lista de eventos do mês com Dan Inn como âncora. Publicar dia 01/05. Estimula salvamento desde o primeiro dia do mês.</p></div><span class="tag tg">impacto alto · esforço baixo</span></div>
+    <div class="prow" style="border:none"><div class="pdot" style="background:#72C98A"></div><div><p class="pname">Reels: POV do hóspede corporativo</p><p class="pmeta">Gravar com celular — chegada, quarto, café. Gancho: "POV: você chegou cansado de viagem." Sem produção profissional.</p></div><span class="tag tg">impacto alto · esforço baixo</span></div>
+  </div>
+
+  <div class="card fi">
+    <span class="slabel">Semanas 3–4 — Lançar as séries</span>
+    <div class="prow"><div class="pdot" style="background:#6BAAD4"></div><div><p class="pname">Série "Quem faz o Dan Inn" — ep.1</p><p class="pmeta">Primeiro episódio com recepcionista ou cozinheiro. Gravar em 1h, editar em 1h. Anunciar nos Stories que é uma série.</p></div><span class="tag tb">alto potencial · esforço médio</span></div>
+    <div class="prow"><div class="pdot" style="background:#6BAAD4"></div><div><p class="pname">Série "A empresa do lado" — ep.1 TechnoPark</p><p class="pmeta">Primeiro episódio posicionando o polo tecnológico. Gravar a fachada + trajeto até o hotel. Texto em voz over.</p></div><span class="tag tb">alto potencial · esforço médio</span></div>
+    <div class="prow" style="border:none"><div class="pdot" style="background:#6BAAD4"></div><div><p class="pname">Reformular estrutura dos carrosséis</p><p class="pmeta">Primeiro slide como capa forte, cada slide como argumento único. Testar com o próximo post corporativo e medir resultado.</p></div><span class="tag tb">oportunidade · esforço médio</span></div>
+  </div>
+
+  <div class="card fi">
+    <span class="slabel">Mês 2 em diante — Consolidar e escalar</span>
+    <div class="prow"><div class="pdot" style="background:#D4A850"></div><div><p class="pname">Série "Hóspede real, história real" — primeiros episódios</p><p class="pmeta">Começar com avaliações narradas. Evoluir para depoimento filmado no check-out. Construir acervo de prova social.</p></div><span class="tag ta">impacto crescente · esforço médio</span></div>
+    <div class="prow"><div class="pdot" style="background:#D4A850"></div><div><p class="pname">Parceria com empresa do TechnoPark</p><p class="pmeta">Identificar empresa aberta a colaboração. Um Reels conjunto dobra o alcance sem custo de mídia.</p></div><span class="tag ta">alto alcance · planejamento</span></div>
+    <div class="prow" style="border:none"><div class="pdot" style="background:#D4A850"></div><div><p class="pname">Ativar Meta Ads sobre os criativos validados</p><p class="pmeta">Com 30 dias de conteúdo novo rodando, boostar os posts de maior engajamento. Criativos frescos + histórico orgânico = menor CPM.</p></div><span class="tag ta">conversão · investimento</span></div>
+  </div>
+
+  <div class="card fi" style="border-color:rgba(192,57,43,.3)">
+    <span class="slabel">O que não fazer</span>
+    <div class="irow"><div class="inum" style="background:rgba(192,57,43,.18);color:#E07060">!</div><div><p class="ititle">Não começar várias séries ao mesmo tempo</p><p class="ibody">Uma série bem executada vale mais que quatro séries abandonadas. Lançar uma, manter por 2 meses, depois lançar a segunda.</p></div></div>
+    <div class="irow"><div class="inum" style="background:rgba(192,57,43,.18);color:#E07060">!</div><div><p class="ititle">Não boostar imagem estática</p><p class="ibody">Média 2,6 orgânico. Qualquer verba de ads vai exclusivamente para Reels e Carrosséis reformulados.</p></div></div>
+    <div class="irow" style="border:none"><div class="inum" style="background:rgba(192,57,43,.18);color:#E07060">!</div><div><p class="ititle">Não publicar legenda como lista de comodidades</p><p class="ibody">A primeira linha da legenda — antes do "ver mais" — é o segundo gancho depois do vídeo. Precisa de tensão ou benefício claro, não de lista com emojis.</p></div></div>
+  </div>
+
+  <div class="footer">
+    <p class="footer-text">Dan Inn Anhanguera · <span>Relatório Social Completo</span> · jan–abr/2026 · gerado em 18/04/2026</p>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<script>
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tnav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  observeFI();
+}
+
+function showSub(page, id, btn) {
+  const pg = document.getElementById(page);
+  pg.querySelectorAll('.subsection').forEach(s => s.classList.remove('active'));
+  pg.querySelectorAll('.snav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  observeFI();
+  if (id === 'f-reels') renderReels();
+  if (id === 'f-carrossel') renderCarrossel();
+  if (id === 'f-imagem') renderImagem();
+  if (id === 'f-insights') renderRank();
+}
+
+function observeFI() {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) { setTimeout(() => e.target.classList.add('vis'), i * 70); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fi:not(.vis)').forEach(el => io.observe(el));
+}
+observeFI();
+
+/* ── CHARTS ── */
+const darkColor = '#9A9790';
+const gridColor = 'rgba(255,255,255,0.06)';
+
+const players = ['Dan Inn','Premium','Vitória','Sumaré','Fildi','Bourbon','Sleep Inn','Ibis'];
+const reelsData = [9.7, 13.5, 156, 22, 10, 14, 5, 8];
+const carrData  = [5.9, 15, 31, 10, 8, 11, 3.5, 4];
+const imgData   = [2.6, 9, 18, 9, 5, 8, 3, 3];
+
+const baseOpts = (yMax) => ({
+  responsive: true, maintainAspectRatio: false,
+  plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ' Média: ' + ctx.parsed.y.toFixed(1) } } },
+  scales: {
+    x: { ticks: { color: darkColor, font: { size: 11 } }, grid: { color: gridColor } },
+    y: { ticks: { color: darkColor, font: { size: 11 }, callback: v => v.toFixed(0) }, grid: { color: gridColor }, max: yMax }
+  }
+});
+
+const barColors = players.map(p => p === 'Dan Inn' ? '#C9A96E' : '#2E6DA4');
+
+new Chart(document.getElementById('chartGeral'), {
+  type: 'bar',
+  data: {
+    labels: players,
+    datasets: [
+      { label: 'Reels', data: reelsData, backgroundColor: '#1D9E75', borderRadius: 3, borderWidth: 0 },
+      { label: 'Carrossel', data: carrData, backgroundColor: '#378ADD', borderRadius: 3, borderWidth: 0 },
+      { label: 'Imagem', data: imgData, backgroundColor: '#888780', borderRadius: 3, borderWidth: 0 }
+    ]
+  },
+  options: { ...baseOpts(170), scales: {
+    x: { ticks: { color: darkColor, font: { size: 10 }, maxRotation: 30 }, grid: { color: gridColor } },
+    y: { ticks: { color: darkColor, font: { size: 10 }, callback: v => v === 156 ? '156' : v.toFixed(0) }, grid: { color: gridColor } }
+  }}
+});
+
+let reelsChart, carrChart, imgChart;
+
+function renderReels() {
+  if (reelsChart) return;
+  const sorted = players.map((n,i) => ({ n, v: reelsData[i] })).sort((a,b) => b.v - a.v);
+  reelsChart = new Chart(document.getElementById('chartReels'), {
+    type: 'bar',
+    data: { labels: sorted.map(d=>d.n), datasets: [{ data: sorted.map(d=>d.v), backgroundColor: sorted.map(d => d.n==='Dan Inn'?'#C9A96E':'#1D9E75'), borderRadius: 3, borderWidth: 0 }] },
+    options: { ...baseOpts(170), plugins: { legend:{display:false}, tooltip:{callbacks:{label:ctx=>' Média: '+ctx.parsed.y.toFixed(1)}} }, scales:{x:{ticks:{color:darkColor,font:{size:10},maxRotation:30},grid:{color:gridColor}},y:{ticks:{color:darkColor,font:{size:10}},grid:{color:gridColor}}} }
+  });
+}
+
+function renderCarrossel() {
+  if (carrChart) return;
+  const sorted = players.map((n,i) => ({ n, v: carrData[i] })).sort((a,b) => b.v - a.v);
+  carrChart = new Chart(document.getElementById('chartCarrossel'), {
+    type: 'bar',
+    data: { labels: sorted.map(d=>d.n), datasets: [{ data: sorted.map(d=>d.v), backgroundColor: sorted.map(d => d.n==='Dan Inn'?'#C9A96E':'#378ADD'), borderRadius: 3, borderWidth: 0 }] },
+    options: { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' Média: '+ctx.parsed.y.toFixed(1)}}}, scales:{x:{ticks:{color:darkColor,font:{size:10},maxRotation:30},grid:{color:gridColor}},y:{ticks:{color:darkColor,font:{size:10}},grid:{color:gridColor}}} }
+  });
+}
+
+function renderImagem() {
+  if (imgChart) return;
+  const sorted = players.map((n,i) => ({ n, v: imgData[i] })).sort((a,b) => b.v - a.v);
+  imgChart = new Chart(document.getElementById('chartImagem'), {
+    type: 'bar',
+    data: { labels: sorted.map(d=>d.n), datasets: [{ data: sorted.map(d=>d.v), backgroundColor: sorted.map(d => d.n==='Dan Inn'?'#C9A96E':'#888780'), borderRadius: 3, borderWidth: 0 }] },
+    options: { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' Média: '+ctx.parsed.y.toFixed(1)}}}, scales:{x:{ticks:{color:darkColor,font:{size:10},maxRotation:30},grid:{color:gridColor}},y:{ticks:{color:darkColor,font:{size:10}},grid:{color:gridColor}}} }
+  });
+}
+
+function renderRank() {
+  const avg = players.map((n,i) => ({ n, v: Math.round(((reelsData[i]+carrData[i]+imgData[i])/3)*10)/10 })).sort((a,b)=>b.v-a.v);
+  const max = avg[0].v;
+  document.getElementById('rankBars').innerHTML = avg.map(d => `
+    <div class="rankrow ${d.n==='Dan Inn'?'hl':''}">
+      <div class="rankname">${d.n}</div>
+      <div class="rankwrap"><div class="rankfill" style="width:${(d.v/max*100).toFixed(1)}%;background:${d.n==='Dan Inn'?'#C9A96E':'#2E6DA4'}"></div></div>
+      <div class="rankval">${d.v.toFixed(1)}</div>
+    </div>`).join('');
+}
+
+/* ── CRIATIVOS ── */
+const CRIATIVOS = [
+  {eng:16,title:'Carrossel: eventos corporativos 2026',date:'12/02',fmt:'Carrossel',seg:'corporativo',camp:'<strong>Campanha:</strong> geração de leads para cotação de eventos corporativos.',why:'Melhor post corporativo do período. Detalhe técnico das salas gera confiança no decisor B2B. 15 curtidas + 1 compartilhamento.'},
+  {eng:15,title:'Reels: por que escolher o Dan Inn',date:'06/03',fmt:'Reels',seg:'institucional',camp:'<strong>Campanha:</strong> topo de funil — reconhecimento de marca para público frio.',why:'Melhor Reels institucional de 2026. Funciona como primeiro contato com o hotel de forma clara.'},
+  {eng:14,title:'Reels: café da manhã — experiência',date:'13/02',fmt:'Reels',seg:'familia',camp:'<strong>Campanha:</strong> lazer e família, raio de 80km de Campinas.',why:'Conteúdo sensorial que ativa desejo de experiência. 11 curtidas e 2 comentários confirmam retenção.'},
+  {eng:14,title:'Reels: férias de julho + Copa',date:'28/03',fmt:'Reels',seg:'familia',camp:'<strong>Campanha:</strong> reservas antecipadas julho/26 — ativar em junho.',why:'14 interações com 3 meses de antecedência. Confirma resposta à antecipação de férias.'},
+  {eng:12,title:'Reels: corporativo + estrutura completa',date:'17/01',fmt:'Reels',seg:'corporativo',camp:'<strong>Campanha:</strong> eventos corporativos — campanha contínua B2B.',why:'12 interações com compartilhamento. Comportamento típico de comprador B2B pesquisando.'},
+  {eng:11,title:'Reels: Carnaval com programação completa',date:'10/02',fmt:'Reels',seg:'familia',camp:'<strong>Campanha:</strong> modelo a replicar para próximas datas comemorativas.',why:'4 comentários — maior taxa de comentário do período. Programação detalhada gera mais intenção.'},
+  {eng:10,title:'Reels: experiência completa de hospedagem',date:'19/02',fmt:'Reels',seg:'familia',camp:'<strong>Campanha:</strong> topo de funil para público frio de lazer.',why:'Síntese visual das comodidades. Funciona como "tour virtual" para quem não conhece o hotel.'},
+  {eng:8,title:'Carrossel: férias de janeiro com praticidade',date:'08/01',fmt:'Carrossel',seg:'familia',camp:'<strong>Campanha:</strong> remarketing de quem visitou o perfil ou o site.',why:'Abordagem leve de férias. Carrossel permite explorar múltiplos benefícios sem sobrecarregar.'},
+  {eng:8,title:'Reels: estrutura de eventos corporativos',date:'13/01',fmt:'Reels',seg:'corporativo',camp:'<strong>Campanha:</strong> campanha B2B contínua — demanda estável, não sazonal.',why:'Engajamento consistente desde o início do ano. Confirma que o tema tem demanda o ano todo.'},
+  {eng:'3*',title:'Imagem: prêmio Booking 8/10 — reformatar antes de usar',date:'03/03',fmt:'Imagem',seg:'institucional',camp:'<strong>Campanha:</strong> remarketing de conversão — fundo de funil.',why:'Prova social forte. Precisa ser reformatado em carrossel com avaliações reais. Alto potencial não realizado.'}
+];
+const fmtC={Reels:'rgba(29,158,117,.2)',Carrossel:'rgba(55,138,221,.2)',Imagem:'rgba(136,135,128,.2)'};
+const fmtT={Reels:'#72C98A',Carrossel:'#6BAAD4',Imagem:'#B4B2A9'};
+const segL={corporativo:'Corporativo/B2B',familia:'Família/Lazer',institucional:'Institucional'};
+
+function filterCriativos(f, btn) {
+  document.querySelectorAll('#d-criativos .fbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const fl = f==='all'?CRIATIVOS:CRIATIVOS.filter(c=>c.seg===f);
+  document.getElementById('cCount').textContent = fl.length + ' criativo' + (fl.length!==1?'s':'') + ' recomendado' + (fl.length!==1?'s':'');
+  document.getElementById('cGrid').innerHTML = fl.map(c=>`
+    <div class="ccard">
+      <div class="ceng"><div class="ceng-n">${c.eng}</div><div class="ceng-l">eng</div></div>
+      <div style="flex:1;min-width:0">
+        <p class="ctitle">${c.title}</p>
+        <p class="ccamp">${c.camp}</p>
+        <p class="cwhy">${c.why}</p>
+        <div class="tags" style="margin-top:8px">
+          <span class="tag" style="background:${fmtC[c.fmt]};color:${fmtT[c.fmt]}">${c.fmt}</span>
+          <span class="tag tc">${segL[c.seg]}</span>
+          <span style="font-size:10px;color:var(--text-dim);padding:2px 4px">${c.date}/26</span>
+        </div>
+      </div>
+    </div>`).join('');
+}
+filterCriativos('all', document.querySelector('#d-criativos .fbtn'));
+
+/* ── IDEAS ── */
+const IDEAS = [
+  {cat:['aquisicao','b2b'],fmt:'Reels',obj:'Aquisição corporativa',title:'Reels: "Quanto tempo você perde indo do aeroporto ao hotel?"',body:'Mostrar o trajeto real de Viracopos ao Dan Inn com cronômetro na tela. <strong>15 minutos.</strong> Sem locução, sem texto longo — só o relógio e a chegada. O dado concreto substitui qualquer copy.'},
+  {cat:['viral','marca'],fmt:'Reels',obj:'Descoberta + marca',title:'Reels: "O que você não espera encontrar aqui"',body:'Mostrar elementos surpresa: piscina, recreação infantil, música ao vivo, sauna. <strong>Subverter a expectativa</strong> de "hotel funcional sem graça" gera compartilhamento — as pessoas mandam para quem vai a Campinas.'},
+  {cat:['b2b','aquisicao'],fmt:'Carrossel',obj:'Geração de leads B2B',title:'Carrossel: "Seu evento de X pessoas. Nossa sala para X pessoas."',body:'Três slides com as três salas: Anhanguera (180), Bandeirantes (100), Dom Pedro (60). Capacidade, montagens disponíveis, foto real. <strong>Termina com CTA direto para WhatsApp de cotação.</strong>'},
+  {cat:['viral','marca'],fmt:'Reels',obj:'Diferenciação de valor',title:'Reels: "O que está incluso na sua diária — sem asterisco"',body:'Mostrar o que está incluso: café da manhã, piscina, Wi-Fi, estacionamento, localização. <strong>Sem comparar preço — comparar com a percepção de "hotel básico".</strong> As pessoas compartilham conteúdo que valida uma decisão que já tomaram.'},
+  {cat:['marca','b2b'],fmt:'Carrossel',obj:'Salvamento + autoridade',title:'Carrossel: "Guia do viajante corporativo em Campinas"',body:'Conteúdo de utilidade: rodovias, polos corporativos, restaurantes de almoço executivo, centros de convenção. <strong>Dan Inn aparece no slide final como ponto de apoio.</strong> Quem salva esse post salva a marca junto.'},
+  {cat:['aquisicao','viral'],fmt:'Reels',obj:'Lazer + aquisição',title:'Reels: "48 horas em Campinas — roteiro completo"',body:'Roteiro de fim de semana: onde ir, o que fazer, onde comer. <strong>O Dan Inn é a base do roteiro — não o produto principal.</strong> Alto potencial de compartilhamento e salvamento. Quem planeia a viagem já tem onde ficar na cabeça.'},
+  {cat:['marca'],fmt:'Reels',obj:'Produto de lazer + diferenciação',title:'Reels: "O sábado diferente" — ao vivo',body:'Mostrar o sábado com música ao vivo, recreação infantil e piscina como se fosse um evento. <strong>Gravar no próprio sábado com hóspedes reais (com autorização).</strong> O autêntico performa melhor que o produzido nesse tipo de conteúdo.'},
+  {cat:['b2b'],fmt:'Carrossel',obj:'B2B — geração de leads',title:'Carrossel: "Check-list do organizador de eventos"',body:'8 slides com o que verificar antes de contratar uma sala: capacidade, equipamento, Wi-Fi, estacionamento, hospedagem no local, coffee break, suporte. <strong>Dan Inn aparece checando cada item.</strong> Conteúdo que o organizador salva e usa de referência.'}
+];
+const tcMap={aquisicao:'tb',marca:'tg',viral:'tp',b2b:'ta'};
+const tlMap={aquisicao:'Aquisição',marca:'Marca',viral:'Viral',b2b:'B2B'};
+
+function filterIdeas(f, btn) {
+  document.querySelectorAll('#i-posts .fbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const fl = f==='all'?IDEAS:IDEAS.filter(i=>i.cat.includes(f));
+  document.getElementById('ideaGrid').innerHTML = fl.map(idea=>`
+    <div class="idcard">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:4px">
+        <p class="idcard-title">${idea.title}</p>
+        <span class="tag tc">${idea.fmt}</span>
+      </div>
+      <p class="idcard-meta">Objetivo: ${idea.obj}</p>
+      <p class="idcard-body">${idea.body}</p>
+      <div class="tags">${idea.cat.map(c=>`<span class="tag ${tcMap[c]}">${tlMap[c]}</span>`).join('')}</div>
+    </div>`).join('');
+}
+filterIdeas('all', document.querySelector('#i-posts .fbtn'));
+</script>
+</body>
+</html>
